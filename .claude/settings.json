@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 show:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -c \"import gestures; import mouse_control\")",
+      "Bash(python3 -c \"import pyautogui\")",
+      "Bash(python3 -c \"import gestures; import mouse_control; print\\('OK'\\)\")",
+      "Bash(python3 -c ':*)",
+      "Bash(python3 -c \"import mediapipe as mp; print\\(mp.__version__\\); print\\(dir\\(mp\\)\\)\")",
+      "Bash(python3 -c \"import mediapipe as mp; print\\(dir\\(mp.tasks\\)\\); print\\(dir\\(mp.tasks.vision\\)\\)\")",
+      "Bash(python3 -c \"import gestures; import mouse_control; import main; print\\('all imports OK'\\)\")",
+      "Bash(python3 -c \"import main; print\\('OK'\\)\")"
+    ]
+  }
+}

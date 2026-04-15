@@ -17,6 +17,7 @@ import mediapipe as mp
 
 from gestures import GestureRecogniser, Gesture
 from mouse_control import MouseController, _get_screen_size
+from cursor_overlay import start_overlay
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
@@ -182,6 +183,7 @@ def main():
 
     recogniser = GestureRecogniser()
     controller = MouseController(screen_w, screen_h)
+    overlay    = start_overlay()
 
     mirror          = True
     smoothing_step  = 0.05
@@ -191,6 +193,13 @@ def main():
     print("Hand gesture controller running. Press Q or ESC to quit.")
     print("  +/-  adjust smoothing")
     print("  m    toggle mirror")
+
+    WIN = "Hand Gesture Controller  [Q/ESC = quit]"
+    cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(WIN, 320, 240)
+    # Pin to top-right corner so the desktop stays fully visible
+    cv2.moveWindow(WIN, screen_w - 330, 10)
+    cv2.setWindowProperty(WIN, cv2.WND_PROP_TOPMOST, 1)
 
     with HandLandmarker.create_from_options(options) as landmarker:
         while True:
@@ -223,12 +232,11 @@ def main():
             if mirror:
                 frame = cv2.flip(frame, 1)
 
-            # Draw cursor after flip so screen-space coords map correctly
-            cx, cy = controller.cursor_pos
-            draw_cursor(frame, cx, cy, screen_w, screen_h, current_gesture)
-
             draw_hud(frame, status, current_gesture, controller.smoothing, mirror)
-            cv2.imshow("Hand Gesture Controller  [Q/ESC = quit]", frame)
+
+            # Resize to a small corner preview so the desktop stays visible
+            preview = cv2.resize(frame, (320, 240))
+            cv2.imshow(WIN, preview)
 
             key = cv2.waitKey(1) & 0xFF
             if key in (ord('q'), 27):
@@ -240,6 +248,7 @@ def main():
             elif key == ord('m'):
                 mirror = not mirror
 
+    overlay.stop()
     cap.release()
     cv2.destroyAllWindows()
     print("Bye.")

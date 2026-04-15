@@ -10,7 +10,10 @@
       "Bash(python3 -c \"import mediapipe as mp; print\\(mp.__version__\\); print\\(dir\\(mp\\)\\)\")",
       "Bash(python3 -c \"import mediapipe as mp; print\\(dir\\(mp.tasks\\)\\); print\\(dir\\(mp.tasks.vision\\)\\)\")",
       "Bash(python3 -c \"import gestures; import mouse_control; import main; print\\('all imports OK'\\)\")",
-      "Bash(python3 -c \"import main; print\\('OK'\\)\")"
+      "Bash(python3 -c \"import main; print\\('OK'\\)\")",
+      "Bash(python3 -c \"import tkinter; print\\('tkinter OK'\\)\")",
+      "Bash(python3 -c \"import pygame; print\\('pygame OK'\\)\")",
+      "Bash(python3 -c \"import cursor_overlay; print\\('OK'\\)\")"
     ]
   }
 }
